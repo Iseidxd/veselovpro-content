@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Публикация карусели в Telegram-канал альбомом (sendMediaGroup).
+"""Публикация карусели в Telegram-канал.
+
+Режим по умолчанию (single): первый слайд + текст поста из tg_post.txt
+(или caption_tg.txt). Текст до 1024 символов уходит подписью к фото (sendPhoto),
+длиннее (до 4096) уходит сообщением, а первый слайд крупным превью над текстом.
+Режим album (альбом из всех слайдов) включается в post.json: "tg_mode": "album".
 
   python3 publisher/publish_tg.py check   carousels/01-proverka-podryadchika
   python3 publisher/publish_tg.py publish carousels/01-proverka-podryadchika [--force]
@@ -8,6 +13,7 @@
 или в окружении. Файлы уходят в Telegram напрямую, хостинг не нужен.
 """
 import argparse
+import subprocess
 import json
 import mimetypes
 import os
@@ -20,7 +26,9 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from publish_ig import ROOT, env, load_env, load_post  # noqa: E402
 
-CAPTION_LIMIT = 1024  # подпись к альбому в Telegram
+CAPTION_LIMIT = 1024  # подпись к фото/альбому в Telegram
+MESSAGE_LIMIT = 4096
+REPO = "Iseidxd/veselovpro-content"
 PHOTO_LIMIT = 10 * 1024 * 1024
 
 
@@ -52,8 +60,21 @@ def api(method, fields=None, files=None):
     return data["result"]
 
 
+def tg_mode(post):
+    return post.get("tg_mode", "single")
+
+
 def validate(abs_folder, post, caption):
     errors = []
+    if tg_mode(post) == "single":
+        if not post["slides"]:
+            errors.append("Нет слайдов")
+        if len(caption) > MESSAGE_LIMIT:
+            errors.append(f"Текст {len(caption)} символов, лимит сообщения Telegram {MESSAGE_LIMIT}")
+        p = os.path.join(abs_folder, post["slides"][0]) if post["slides"] else ""
+        if p and not os.path.exists(p):
+            errors.append(f"{post['slides'][0]}: файла нет")
+        return errors
     if not 2 <= len(post["slides"]) <= 10:
         errors.append(f"{len(post['slides'])} слайдов, альбом Telegram принимает от 2 до 10")
     if len(caption) > CAPTION_LIMIT:
@@ -69,11 +90,30 @@ def validate(abs_folder, post, caption):
 
 
 def tg_caption(abs_folder, caption):
-    alt = os.path.join(abs_folder, "caption_tg.txt")
-    if os.path.exists(alt):
-        with open(alt, encoding="utf-8") as f:
-            return f.read().strip()
+    for name in ("tg_post.txt", "caption_tg.txt"):
+        alt = os.path.join(abs_folder, name)
+        if os.path.exists(alt):
+            with open(alt, encoding="utf-8") as f:
+                return f.read().strip()
     return caption
+
+
+def raw_url(rel_folder, slide):
+    ref = os.environ.get("CONTENT_REF") or subprocess.run(
+        ["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() or "main"
+    return f"https://raw.githubusercontent.com/{REPO}/{ref}/{rel_folder}/{slide}"
+
+
+def send_single(chat_id, abs_folder, rel, post, text):
+    slide = post["slides"][0]
+    if len(text) <= CAPTION_LIMIT:
+        msg = api("sendPhoto", {"chat_id": chat_id, "caption": text},
+                  {"photo": os.path.join(abs_folder, slide)})
+    else:
+        preview = {"url": raw_url(rel, slide), "prefer_large_media": True, "show_above_text": True}
+        msg = api("sendMessage", {"chat_id": chat_id, "text": text,
+                                  "link_preview_options": json.dumps(preview)})
+    return [msg]
 
 
 def cmd_check(args):
@@ -88,10 +128,22 @@ def cmd_check(args):
     print(f"Бот @{me['username']}, канал «{chat.get('title')}», статус бота: {member.get('status')}")
     if not can_post:
         errors.append("Бот не может публиковать в канал: сделай его админом с правом «Публикация сообщений»")
-    print(f"Слайдов: {len(post['slides'])}, подпись: {len(caption)} символов")
+    print(f"Режим: {tg_mode(post)}, слайдов: {len(post['slides'])}, текст: {len(caption)} символов")
     if errors:
         sys.exit("Ошибки:\n - " + "\n - ".join(errors))
     print("Всё готово к публикации.")
+
+
+def send_album(chat_id, abs_folder, post, caption):
+    media, files = [], {}
+    for i, s in enumerate(post["slides"]):
+        key = f"p{i:02d}"
+        files[key] = os.path.join(abs_folder, s)
+        item = {"type": "photo", "media": f"attach://{key}"}
+        if i == 0 and caption:
+            item["caption"] = caption
+        media.append(item)
+    return api("sendMediaGroup", {"chat_id": chat_id, "media": json.dumps(media, ensure_ascii=False)}, files)
 
 
 def cmd_publish(args):
@@ -106,16 +158,11 @@ def cmd_publish(args):
     if errors:
         sys.exit("Ошибки:\n - " + "\n - ".join(errors))
 
-    media, files = [], {}
-    for i, s in enumerate(post["slides"]):
-        key = f"p{i:02d}"
-        files[key] = os.path.join(abs_folder, s)
-        item = {"type": "photo", "media": f"attach://{key}"}
-        if i == 0 and caption:
-            item["caption"] = caption
-        media.append(item)
     chat_id = env("TG_CHAT_ID", required=True)
-    msgs = api("sendMediaGroup", {"chat_id": chat_id, "media": json.dumps(media, ensure_ascii=False)}, files)
+    if tg_mode(post) == "single":
+        msgs = send_single(chat_id, abs_folder, rel, post, caption)
+    else:
+        msgs = send_album(chat_id, abs_folder, post, caption)
     first = msgs[0]
     username = first.get("chat", {}).get("username")
     link = f"https://t.me/{username}/{first['message_id']}" if username else None
