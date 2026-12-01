@@ -3,7 +3,7 @@
 
 Режим по умолчанию (single): первый слайд + текст поста из tg_post.txt
 (или caption_tg.txt). Текст до 1024 символов уходит подписью к фото (sendPhoto),
-длиннее (до 4096) уходит сообщением, а первый слайд крупным превью над текстом.
+длиннее (до 4096) уходит двумя сообщениями подряд: первый слайд, затем текст.
 Режим album (альбом из всех слайдов) включается в post.json: "tg_mode": "album".
 
   python3 publisher/publish_tg.py check   carousels/01-proverka-podryadchika
@@ -125,11 +125,12 @@ def send_single(chat_id, abs_folder, rel, post, text):
     if len(text) <= CAPTION_LIMIT:
         msg = api("sendPhoto", {"chat_id": chat_id, "caption": text},
                   {"photo": os.path.join(abs_folder, slide)})
-    else:
-        preview = {"url": raw_url(rel, slide), "prefer_large_media": True, "show_above_text": True}
-        msg = api("sendMessage", {"chat_id": chat_id, "text": text,
-                                  "link_preview_options": json.dumps(preview)})
-    return [msg]
+        return [msg]
+    # Длинный текст: превью ссылкой Telegram не рисует, поэтому фото и текст идут двумя сообщениями подряд
+    photo = api("sendPhoto", {"chat_id": chat_id}, {"photo": os.path.join(abs_folder, slide)})
+    msg = api("sendMessage", {"chat_id": chat_id, "text": text,
+                              "link_preview_options": json.dumps({"is_disabled": True})})
+    return [photo, msg]
 
 
 def cmd_check(args):
