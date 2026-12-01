@@ -35,6 +35,11 @@ PHOTO_LIMIT = 10 * 1024 * 1024
 def api(method, fields=None, files=None):
     token = env("TG_BOT_TOKEN", required=True)
     url = f"https://api.telegram.org/bot{token}/{method}"
+    if not files:
+        import urllib.parse
+        req = urllib.request.Request(url, data=urllib.parse.urlencode(fields or {}).encode(), method="POST",
+                                     headers={"Content-Type": "application/x-www-form-urlencoded"})
+        return _call(req, method)
     boundary = uuid.uuid4().hex
     body = bytearray()
     for k, v in (fields or {}).items():
@@ -50,11 +55,22 @@ def api(method, fields=None, files=None):
     body += f"--{boundary}--\r\n".encode()
     req = urllib.request.Request(url, data=bytes(body), method="POST",
                                  headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    return _call(req, method)
+
+
+def _call(req, method):
+    raw = b""
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
-            data = json.loads(r.read())
+            raw = r.read()
     except urllib.error.HTTPError as e:
-        data = json.loads(e.read() or b"{}")
+        raw = e.read() or b""
+        if not raw:
+            sys.exit(f"Telegram {method}: HTTP {e.code} {e.reason}")
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        sys.exit(f"Telegram {method}: не JSON: {raw[:200]!r}")
     if not data.get("ok"):
         sys.exit(f"Telegram {method}: {data.get('error_code')} {data.get('description')}")
     return data["result"]
