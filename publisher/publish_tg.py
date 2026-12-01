@@ -3,7 +3,8 @@
 
 Режим по умолчанию (single): первый слайд + текст поста из tg_post.txt
 (или caption_tg.txt). Текст до 1024 символов уходит подписью к фото (sendPhoto),
-длиннее (до 4096) уходит двумя сообщениями подряд: первый слайд, затем текст.
+длиннее (до 4096) уходит сообщением с первым слайдом крупным превью над текстом
+(после публикации глянуть в канал: изредка Telegram превью не рисует).
 Режим album (альбом из всех слайдов) включается в post.json: "tg_mode": "album".
 
   python3 publisher/publish_tg.py check   carousels/01-proverka-podryadchika
@@ -126,11 +127,30 @@ def send_single(chat_id, abs_folder, rel, post, text):
         msg = api("sendPhoto", {"chat_id": chat_id, "caption": text},
                   {"photo": os.path.join(abs_folder, slide)})
         return [msg]
-    # Длинный текст: превью ссылкой Telegram не рисует, поэтому фото и текст идут двумя сообщениями подряд
-    photo = api("sendPhoto", {"chat_id": chat_id}, {"photo": os.path.join(abs_folder, slide)})
+    # Длинный текст: сообщение с первым слайдом крупным превью над текстом.
+    # Перед отправкой ждём, пока картинка отдаётся по ссылке: для свежего коммита
+    # raw.githubusercontent может первые секунды отвечать 404, и тогда Telegram рисует пост без превью.
+    url = raw_url(rel, slide)
+    wait_url(url)
+    preview = {"url": url, "prefer_large_media": True, "show_above_text": True}
     msg = api("sendMessage", {"chat_id": chat_id, "text": text,
-                              "link_preview_options": json.dumps({"is_disabled": True})})
-    return [photo, msg]
+                              "link_preview_options": json.dumps(preview)})
+    return [msg]
+
+
+def wait_url(url, tries=12, pause=5):
+    import time
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, method="GET"), timeout=20) as r:
+                if r.status == 200 and (r.headers.get("Content-Type") or "").startswith("image/"):
+                    if i:
+                        time.sleep(10)  # дать CDN разойтись
+                    return
+        except urllib.error.URLError:
+            pass
+        time.sleep(pause)
+    sys.exit(f"Картинка для превью не открывается: {url}")
 
 
 def cmd_check(args):
