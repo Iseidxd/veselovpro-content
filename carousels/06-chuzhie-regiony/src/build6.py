@@ -1,4 +1,4 @@
-"""Карусель 06: «Заявка в три раза дешевле рынка». Крупный шрифт для телефона."""
+"""Карусель 06: «Заявка в три раза дешевле средней». Крупный шрифт для телефона."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *  # noqa
@@ -8,7 +8,7 @@ OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
 CSS6 = CSS + """
 .body{font-size:46px;line-height:1.28}
-.hl{background:#3DBDA3;color:#07100E;padding:0 14px;border-radius:12px}
+.hl{background:#3DBDA3;color:#07100E;padding:4px 14px 0;border-radius:12px;display:inline-block;line-height:1}
 """
 PLUM_BG = "linear-gradient(165deg,#07100E 0%,#1A1420 55%,#2E1C24 100%)"
 NAVY_BG = "linear-gradient(165deg,#07100E 0%,#0A1E2C 55%,#0E3550 100%)"
@@ -32,7 +32,7 @@ slides[1] = doc("dark", f"""
  <div style="display:flex;align-items:center;gap:14px;align-self:flex-start;border:1px solid rgba(243,245,244,.3);border-radius:100px;padding:14px 28px">
   <span style="width:12px;height:12px;border-radius:50%;background:{ORANGE}"></span>
   <span class="cap" style="font-weight:500;color:rgba(243,245,244,.85)">Цена заявки</span></div>
- <h2 style="font-size:112px;line-height:.98;margin-top:400px;max-width:940px">Заявка в&nbsp;<span class="hl">три раза</span> дешевле рынка</h2>
+ <h2 style="font-size:112px;line-height:1.04;margin-top:340px;max-width:940px">Заявка в&nbsp;<span class="hl">три&nbsp;раза</span> дешевле средней</h2>
  <p class="body" style="max-width:780px;color:rgba(243,245,244,.85)">Прежде чем радоваться, откройте CRM.</p>
  <div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between">
   <div style="background:rgba(10,22,19,.88);border:1px solid rgba(243,245,244,.16);border-radius:24px;padding:28px 34px;display:flex;flex-direction:column;gap:14px">
