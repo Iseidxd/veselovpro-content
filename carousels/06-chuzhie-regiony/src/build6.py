@@ -109,7 +109,7 @@ slides[6] = doc("dark", f"""{top('Две стороны стола', 6)}
 <div style="display:flex;flex-direction:column;gap:20px;margin-top:auto">
  {side('Собственник слышит', TEAL, '«Заявка подешевела втрое, реклама наконец разогналась»')}
  {side('На&nbsp;деле', ORANGE, 'В&nbsp;отчёте праздник, а&nbsp;у&nbsp;менеджера автоответчики')}
-</div>""", """<img src="img/face.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:900px;object-fit:cover;object-position:60% 25%">
+</div>""", """<img src="img/face.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:900px;object-fit:cover;object-position:55% 30%">
 <div style="position:absolute;left:0;top:0;width:1080px;height:1350px;background:linear-gradient(180deg,rgba(7,16,14,.55) 0%,rgba(7,16,14,0) 14%,rgba(7,16,14,0) 40%,rgba(7,16,14,.92) 58%,#07100E 65%)"></div>""")
 
 
