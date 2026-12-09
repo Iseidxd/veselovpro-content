@@ -100,17 +100,17 @@ slides[5] = doc("light", f"""{top('Почему там пусто', 5)}
 <p class="body" style="margin-top:auto">Оставить заявку ему ничего не&nbsp;стоит. Купить у&nbsp;вас он&nbsp;не&nbsp;собирается.</p>""", LIGHT_GLOWS)
 
 
-# 06 Слышит / на деле
+# 06 Слышит / на деле, с фото
 def side(cap, c, t):
-    return f'''<div style="background:rgba(10,22,19,.8);border:1px solid rgba(243,245,244,.16);border-radius:26px;padding:40px;display:flex;flex-direction:column;gap:18px">
+    return f'''<div style="background:rgba(10,22,19,.88);border:1px solid rgba(243,245,244,.16);border-radius:26px;padding:30px 36px;display:flex;flex-direction:column;gap:12px">
   <span class="cap" style="color:{c}">{cap}</span>
-  <p style="font-size:52px;line-height:1.2">{t}</p></div>'''
+  <p style="font-size:46px;line-height:1.18">{t}</p></div>'''
 slides[6] = doc("dark", f"""{top('Две стороны стола', 6)}
-<div style="display:flex;flex-direction:column;gap:28px;margin-top:auto;margin-bottom:auto">
+<div style="display:flex;flex-direction:column;gap:20px;margin-top:auto">
  {side('Собственник слышит', TEAL, '«Заявка подешевела втрое, реклама наконец разогналась»')}
- <div style="align-self:center;font-family:JBM,monospace;font-size:60px;color:rgba(243,245,244,.4)">↓</div>
  {side('На&nbsp;деле', ORANGE, 'В&nbsp;отчёте праздник, а&nbsp;у&nbsp;менеджера автоответчики')}
-</div>""", DARK_GLOWS)
+</div>""", """<img src="img/face.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:900px;object-fit:cover;object-position:60% 25%">
+<div style="position:absolute;left:0;top:0;width:1080px;height:1350px;background:linear-gradient(180deg,rgba(7,16,14,.55) 0%,rgba(7,16,14,0) 14%,rgba(7,16,14,0) 40%,rgba(7,16,14,.92) 58%,#07100E 65%)"></div>""")
 
 
 # 07 Норма и аномалия
