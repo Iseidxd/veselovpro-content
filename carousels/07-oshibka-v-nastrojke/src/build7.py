@@ -64,7 +64,7 @@ slides[2] = doc("dark", f"""{top('Счёт за 6 дней', 2)}
 def tm(cap, t, c):
     return f'''<div style="flex:1;background:rgba(10,22,19,.82);border:1px solid rgba(243,245,244,.16);border-top:8px solid {c};border-radius:24px;padding:28px 30px;display:flex;flex-direction:column;gap:12px">
  <span class="cap" style="color:{c}">{cap}</span><span style="font-size:44px;font-weight:700;line-height:1.1">{t}</span></div>'''
-slides[3] = doc("dark", f"""{obj("moon.png", "right:-110px;top:110px;width:340px;transform:rotate(-8deg)")}{top('Отдел продаж', 3)}
+slides[3] = doc("dark", f"""{obj("moon.png", "right:-110px;top:180px;width:320px;transform:rotate(-8deg)")}{top('Отдел продаж', 3)}
 <h2 style="font-size:78px;line-height:1.04;max-width:700px;text-transform:none">«Наверное, вернулись с&nbsp;работы, зашли в&nbsp;инсту и&nbsp;понеслось»</h2>
 <p style="font-size:36px;color:rgba(243,245,244,.65)">Сотрудник клиента, общий чат</p>
 <div style="margin-top:auto;display:flex;gap:22px">
