@@ -115,12 +115,19 @@ def way(cap, t, c, d):
     return f'''<div style="flex:1;background:rgba(10,22,19,.82);border:1px solid rgba(243,245,244,.16);border-top:8px solid {c};border-radius:24px;padding:30px 32px;display:flex;flex-direction:column;gap:14px">
  <span class="cap" style="color:{c}">{cap}</span><span style="font-size:48px;font-weight:800;line-height:1.08">{t}</span><span style="font-size:34px;line-height:1.25;color:rgba(243,245,244,.75)">{d}</span></div>'''
 slides[7] = doc("dark", f"""{top('Что делать', 7)}
-<div class="card" style="font-size:40px;line-height:1.25"><span class="cap" style="color:{ORANGE}">Подрядчик обычно пишет</span><br>«Идёт оптимизация кампаний»</div>
-<h2 style="font-size:84px">Я&nbsp;написал цифры: нужен вдвое больший бюджет</h2>
-<div style="display:flex;gap:22px;margin-top:auto">
- {way('Путь 1', 'Платить больше', ORANGE, 'Бюджет ×2, чтобы вернуть прежний объём')}
- {way('Путь 2', 'Выжать больше из&nbsp;клика', TEAL, 'Объединить кабинеты, новый формат кампаний, конверсия сайта')}
-</div>""", "", f"background:{NAVY_BG}")
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:26px">
+ <h2 style="font-size:78px;line-height:1">Я&nbsp;написал цифры, а&nbsp;не&nbsp;«идёт оптимизация»</h2>
+ <div style="display:flex;gap:22px">
+  {way('Путь 1', 'Платить больше', ORANGE, 'Бюджет ×2')}
+  {way('Путь 2', 'Выжать больше из&nbsp;клика', TEAL, 'Кабинеты, формат кампаний, сайт')}
+ </div>
+</div>""", f"""<img src="img/face.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px">
+<div style="position:absolute;right:0;top:280px;width:250px;height:470px;border-right:none;border-radius:24px 0 0 24px;background:#07100E;border:2px solid {ORANGE};border-radius:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)">
+ <span class="cap" style="color:rgba(243,245,244,.7);font-size:26px">Заявки<br>год к&nbsp;году</span>
+ <span class="mono" style="font-weight:700;font-size:96px;color:{ORANGE}">×0,5</span>
+ <div style="display:flex;align-items:flex-end;gap:22px;height:150px"><div style="width:60px;height:150px;background:rgba(243,245,244,.35);border-radius:8px"></div><div style="width:60px;height:75px;background:{ORANGE};border-radius:8px"></div></div>
+</div>
+<div style="position:absolute;left:0;top:0;width:1080px;height:1350px;background:linear-gradient(180deg,rgba(7,16,14,.55) 0%,rgba(7,16,14,0) 12%,rgba(7,16,14,0) 52%,rgba(7,16,14,.9) 60%,#07100E 64%)"></div>""")
 
 
 # 08 Слом ритма (синий)
