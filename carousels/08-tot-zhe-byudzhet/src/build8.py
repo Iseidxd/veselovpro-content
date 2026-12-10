@@ -33,7 +33,7 @@ slides = {}
 slides[1] = doc("dark", f"""
  <div class="top"><span class="lab">Угадайка</span></div>
  <h2 style="font-size:112px;line-height:1.18;max-width:900px;margin-top:40px">Бюджет как год назад. <span class="hlb">Сколько заявок?</span></h2>
- <p class="body" style="max-width:620px">Ничего не&nbsp;меняли. Сезон. А&nbsp;отдел продаж скучает.</p>
+ <p class="body" style="max-width:620px">Бюджет не&nbsp;трогали. Сезон. А&nbsp;отдел продаж скучает.</p>
  <div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between">
   <div class="card" style="font-size:40px;line-height:1.2;max-width:560px">Загадайте ответ. Правильный на&nbsp;<span style="white-space:nowrap">3-м слайде</span></div>
   <span style="font-size:38px;font-weight:700">Листайте →</span>
@@ -90,6 +90,7 @@ def yy(k, v, c):
  <span class="mono" style="font-weight:700;font-size:88px;color:{c}">{v}</span></div>'''
 slides[5] = doc("dark", f"""{obj("calendar.png", "right:-50px;top:150px;width:360px;transform:rotate(6deg)")}{top('Год к году', 5)}
 <h2 style="max-width:620px">Что изменилось за&nbsp;год</h2>
+<span class="cap" style="color:rgba(243,245,244,.65)">Июль 2024 против июля 2023</span>
 <div style="margin-top:auto">
  {yy('Переход с&nbsp;поиска', '+40%', ORANGE)}
  {yy('Спрос', '−15–20%', ORANGE)}
