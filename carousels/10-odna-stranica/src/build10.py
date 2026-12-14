@@ -62,12 +62,10 @@ def path(cap, title, desc, c, on=False):
 
 
 slides[3] = doc("dark", f"""{top('Что я&nbsp;предложил', 3)}
-<h2 style="font-size:84px">Не&nbsp;пять сайтов, а&nbsp;одна страница</h2>
-<div style="display:flex;flex-direction:column;gap:22px;margin-top:auto">
- {path('Как обычно', 'Сайт под каждое направление', 'Месяцы разработки до&nbsp;первой заявки', ORANGE)}
- {path('Как сделали', 'Одна MVP-страница с&nbsp;подменой заголовков', 'MVP: минимальная рабочая версия. Реклама стартует сразу', TEAL, True)}
-</div>
-<p class="body" style="color:rgba(243,245,244,.7)">Подрядчику выгоднее продать пять лендингов. Я&nbsp;предложил один.</p>""", DARK_GLOWS)
+<div style="margin-top:70px;display:flex;flex-direction:column;gap:14px;padding:0 16px">
+ <h2 style="font-size:88px;color:#07100E;max-width:900px">Не&nbsp;пять сайтов, а&nbsp;одна страница</h2>
+</div>""", """<img src="img/face.jpg" alt="" style="position:absolute;left:45px;top:150px;width:990px;border-radius:32px">
+<div style="position:absolute;left:45px;top:150px;width:990px;height:420px;border-radius:32px 32px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.8) 0%,rgba(255,255,255,.55) 60%,rgba(255,255,255,0) 100%)"></div>""", "background:#07100E")
 
 
 # 04 Как работает подмена
@@ -79,7 +77,7 @@ def sw(q, h, c):
 
 
 slides[4] = doc("light", f"""{obj("browser.png", "right:-30px;top:170px;width:280px")}{top('Как это работает', 4)}
-<h2 style="max-width:700px;font-size:80px">Одна страница говорит с&nbsp;каждым запросом</h2>
+<h2 style="max-width:700px;font-size:74px">Одна страница говорит с&nbsp;каждым запросом</h2>\n<p style="font-size:38px;line-height:1.25;max-width:660px;color:#1B2725">MVP-страница (минимальная рабочая версия) с&nbsp;подменой заголовков</p>
 <div style="display:flex;flex-direction:column;gap:20px;margin-top:auto">
  {sw('Товар А&nbsp;оптом', 'Товар А&nbsp;оптом с&nbsp;доставкой', TEAL_DK)}
  {sw('Товар Б&nbsp;для объекта', 'Товар Б&nbsp;под ваш объект', ORANGE_DK)}
