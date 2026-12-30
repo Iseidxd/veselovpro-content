@@ -47,10 +47,10 @@ ICE = "background:linear-gradient(170deg,#DCE9FB 0%,#CFE3F2 55%,#C3E4DC 100%)"
 S = {}
 
 S[1] = doc("dark", """
- <div class="top"><span class="lab">31 декабря</span></div>
+ <div class="top"><span class="lab">До 31 декабря</span></div>
  <div style="margin-top:auto;display:flex;flex-direction:column;gap:28px">
  <h2 style="font-size:118px;line-height:1.14">Кто ответит на&nbsp;заявку <span class="hlb">2&nbsp;января?</span></h2>
- <p style="font-size:46px;line-height:1.25">Что поправить в&nbsp;рекламе сегодня, чтобы не&nbsp;слить праздничный бюджет</p>
+ <p style="font-size:46px;line-height:1.25">Что поправить в&nbsp;рекламе до&nbsp;Нового года, чтобы не&nbsp;слить праздничный бюджет</p>
  <span style="font-size:42px;font-weight:700">Листайте →</span></div>
 """, '<img src="img/face.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,16,14,0) 38%,rgba(7,16,14,.9) 60%,#07100E 78%)"></div>')
 
@@ -129,7 +129,7 @@ def chk(t, d):
  <div><p style="font-size:48px;font-weight:800;line-height:1.15">{t}</p><p style="font-size:40px;line-height:1.22;margin-top:4px">{d}</p></div></div>'''
 
 
-S[9] = doc("light", f"""{top('Сделать сегодня', 9)}
+S[9] = doc("light", f"""{top('Сделать до 31.12', 9)}
 <div class="card" style="margin:auto 0;display:flex;flex-direction:column;gap:38px;padding:48px 42px">
 {chk('Деньги до&nbsp;11&nbsp;января', 'Межбанк не&nbsp;ходит 1, 2, 7, 9 и&nbsp;10&nbsp;января')}
 {chk('Расписание показов', 'Праздничные дни включены или выключены, как решили')}
