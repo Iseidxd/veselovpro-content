@@ -56,7 +56,7 @@ S[1] = doc("dark", """
 
 S[2] = doc("dark", f"""{top('B2B', 2)}
 <h2 style="font-size:118px;margin-top:150px">«Смысл нам от&nbsp;лидов, которые остынут»</h2>
-<p class="body" style="margin-top:auto;max-width:480px">Клиент написал мне это 21&nbsp;декабря 2023&nbsp;года. Спорили о&nbsp;бюджете на&nbsp;каникулы</p>
+<p class="body" style="margin-top:auto;max-width:480px">Клиент написал мне это перед каникулами пару лет назад. Решали, сколько тратить</p>
 """, garland(215) + obj("phone.png", "right:-20px;bottom:40px;width:540px"), f"background:{NIGHT}")
 
 
@@ -66,9 +66,9 @@ def sum_(who, v, t, c):
  <span style="font-size:44px;line-height:1.22">{t}</span></div>'''
 
 
-S[3] = doc("light", f"""{top('О чём спорили', 3)}
-<div style="margin:auto 0;display:flex;flex-direction:column;gap:44px">{sum_('Я предлагал', '$660 в&nbsp;день', 'Боялся, что реклама умрёт и&nbsp;её&nbsp;придётся месяц отстраивать', BLUE_DK)}
-{sum_('Сошлись на', '$330 в&nbsp;день', 'На&nbsp;заявках один человек, и&nbsp;четыре дня он&nbsp;отдыхает', TEAL_DK)}</div>
+S[3] = doc("light", f"""{top('Два бюджета', 3)}
+<div style="margin:auto 0;display:flex;flex-direction:column;gap:44px">{sum_('Коллега предлагал', '$660 в&nbsp;день', 'Чтобы реклама не&nbsp;просела и&nbsp;её&nbsp;не&nbsp;пришлось месяц отстраивать', BLUE_DK)}
+{sum_('Мы с&nbsp;клиентом решили', '$330 в&nbsp;день', 'На&nbsp;заявках один человек, и&nbsp;четыре дня он&nbsp;отдыхает', TEAL_DK)}</div>
 """, snow(3), ICE)
 
 S[4] = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>{CSS12}</style></head><body>
@@ -77,7 +77,7 @@ S[4] = f"""<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>{CS
  <div style="margin:auto 0">
  <div style="opacity:.62"><span class="osw" style="font-size:300px;line-height:1.1">299</span><span style="font-size:60px;font-weight:700;margin-left:30px">заявок</span></div>
  <div><span class="osw" style="font-size:480px;line-height:1.05">8</span><span style="font-size:60px;font-weight:700;margin-left:30px">целевых</span></div></div>
- <p style="font-size:48px;font-weight:700;line-height:1.25">Клиент был прав. Я&nbsp;предлагал купить таких заявок вдвое больше</p>
+ <p style="font-size:48px;font-weight:700;line-height:1.25">Коллега хотел тратить вдвое больше. Хорошо, что мы с&nbsp;клиентом его остановили</p>
 </div></div></body></html>"""
 
 
@@ -89,11 +89,11 @@ def bar(m, v, h, c):
 
 
 S[5] = doc("light", f"""{top('Клиника, 2023', 5)}
-<h2 style="font-size:92px">А&nbsp;здесь в&nbsp;каникулы заявка подешевела</h2>
+<h2 style="font-size:92px">А&nbsp;клиника рекламу не&nbsp;выключала</h2>
 <div style="display:flex;align-items:flex-end;gap:26px;margin-top:auto">
  {bar('Декабрь', '$22', 352, BLUE)}{bar('1–8&nbsp;января', '$20', 320, TEAL)}{bar('9–15&nbsp;января', '$25', 400, ORANGE)}
 </div>
-<p class="body">Клиника работала, рекламу не&nbsp;выключали. Конкуренты вернулись, и&nbsp;цена выросла</p>""", snow(5), ICE)
+<p class="body">Цена заявки в&nbsp;каникулы не&nbsp;выросла. Выросла после, когда вернулись конкуренты</p>""", snow(5), ICE)
 
 
 def way(t, l, c):
